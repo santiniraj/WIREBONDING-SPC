@@ -147,7 +147,7 @@ def _spc_outputs() -> None:
         ax.legend()
         save_figure(fig, "figure_nelson_rules")
 
-    state_source = labelled if not labelled.empty and "PROCESS_STATE" in labelled.columns else spc
+    state_source = spc[spc["SPC_AVAILABLE"] == True].copy()
     if not state_source.empty and "PROCESS_STATE" in state_source.columns:
         states = state_source["PROCESS_STATE"].value_counts().reindex(STATE_ORDER, fill_value=0).rename_axis("STATE").reset_index(name="EVENTS")
         states["PERCENT"] = 100 * states["EVENTS"] / max(1, states["EVENTS"].sum())
